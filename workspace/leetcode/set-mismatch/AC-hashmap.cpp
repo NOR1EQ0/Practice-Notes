@@ -21,17 +21,17 @@ class Solution {
 
 public:
     vector<int> findErrorNums(vector<int>& nums) {
-        ranges::sort(nums);
         int repeat, lost;
-        if (nums[0] == 2) {
-            return {2, 1};
+        unordered_map<int, int> umap;
+        for (auto i : nums) {
+            umap[i]++;
+            if (umap.count(i) && umap[i] > 1) {
+                repeat = i;
+            }
         }
-        if (nums[1] == 1) {
-            return {1, 2};
-        }
-        for (int i = 2; i < nums.size(); i++) {
-            if (nums[i] == nums[i - 1]) {
-                
+        for (int i = 1; i <= nums.size(); i++) {
+            if (umap.count(i) == false) {
+                lost = i;
             }
         }
         return {repeat, lost};
